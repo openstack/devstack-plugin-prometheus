@@ -5,10 +5,12 @@
         - watcher-prometheus-integration
         - devstack-prometheus
         - devstack-prometheus-custom-target
+        - devstack-prometheus-openstack-exporter
     gate:
       jobs:
         - openstack-tox-linters
         - devstack-prometheus
+        - devstack-prometheus-openstack-exporter
 
 - job:
     name: devstack-prometheus-base
@@ -28,6 +30,7 @@
         prometheus: true
         node_exporter: true
         podman_exporter: true
+        openstack_exporter: false
       zuul_copy_output:
         /etc/prometheus/prometheus.yml: logs
 
@@ -52,6 +55,33 @@
       devstack_services:
         prometheus: true
         node_exporter: true
+        openstack_exporter: false
       devstack_localrc:
         # custom target
         PROMETHEUS_CUSTOM_SCRAPE_TARGETS: "localhost:9090,localhost:9100"
+
+- job:
+    #NOTE(mattcrees): Maintained for the CloudKitty project.
+    # #cloudkitty on IRC.
+    name: devstack-prometheus-openstack-exporter
+    nodeset: openstack-single-node-noble
+    parent: devstack
+    description: |
+      A DevStack job to install and configure prometheus, openstack services and
+      openstack exporter service.
+    required-projects:
+      - opendev.org/openstack/devstack-plugin-prometheus
+      - opendev.org/openstack/requirements
+    vars:
+      devstack_plugins:
+        devstack-plugin-prometheus: https://opendev.org/openstack/devstack-plugin-prometheus
+      devstack_services:
+        prometheus: true
+        node_exporter: false
+        podman_exporter: false
+        openstack_exporter: true
+      zuul_copy_output:
+        /etc/prometheus/prometheus.yml: logs
+      devstack_localrc:
+       # custom target
+        PROMETHEUS_CUSTOM_SCRAPE_TARGETS: "localhost:9090,localhost:9180"

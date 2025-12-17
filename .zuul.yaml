@@ -2,7 +2,7 @@
     check:
       jobs:
         - openstack-tox-linters
-        - watcher-prometheus-integration
+        - watcher-tempest-prometheus
         - devstack-prometheus
         - devstack-prometheus-custom-target
         - devstack-prometheus-openstack-exporter

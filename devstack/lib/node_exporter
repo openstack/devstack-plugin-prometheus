@@ -84,9 +84,9 @@ function wait_for_data {
     sleep 60
 }
 function check_data_node_exporter {
-    if curl -s --head  --request  GET "http://$HOST_IP:$NODE_EXPORTER_PORT/metrics" | grep "200 OK" > /dev/null; then
+    if curl -s --head  --request  GET "http://$SERVICE_HOST:$NODE_EXPORTER_PORT/metrics" | grep "200 OK" > /dev/null; then
         echo "#### Metrics data ####"
-        curl "http://$HOST_IP:$NODE_EXPORTER_PORT/metrics"
+        curl "http://$SERVICE_HOST:$NODE_EXPORTER_PORT/metrics"
     else
         die $LINENO "Couldn't get data from node_exporter"
     fi

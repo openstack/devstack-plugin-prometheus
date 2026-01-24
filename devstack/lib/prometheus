@@ -141,7 +141,7 @@ function wait_for_data {
 }
 
 function check_data_prometheus {
-    local url="http://$HOST_IP:$PROMETHEUS_PORT/api/v1/label/__name__/values"
+    local url="http://$SERVICE_HOST:$PROMETHEUS_PORT/api/v1/label/__name__/values"
 
     if curl -s --head  --request  GET "$url" | grep "200 OK" > /dev/null; then
         echo "#### List of metrics names ####"

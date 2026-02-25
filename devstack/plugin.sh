@@ -5,6 +5,7 @@ _XTRACE_PROMETHEUS_PLUGIN=$(set +o | grep xtrace)
 set -o xtrace
 
 echo_summary "devstack-plugin-prometheus's plugin.sh was called..."
+. $DEST/devstack-plugin-prometheus/devstack/lib/common
 . $DEST/devstack-plugin-prometheus/devstack/lib/prometheus
 . $DEST/devstack-plugin-prometheus/devstack/lib/node_exporter
 . $DEST/devstack-plugin-prometheus/devstack/lib/openstack_exporter

@@ -70,9 +70,11 @@ function wait_for_podman_data {
 }
 
 function check_data_podman_exporter {
-    if curl -s --head  --request  GET "http://$SERVICE_HOST:$PODMAN_EXPORTER_PORT/metrics" | grep "200 OK" > /dev/null; then
+    local host_ip
+    host_ip=$(get_host_ip_for_url)
+    if curl -s --head  --request  GET "http://$host_ip:$PODMAN_EXPORTER_PORT/metrics" | grep "200 OK" > /dev/null; then
         echo "#### Metrics data ####"
-        curl "http://$SERVICE_HOST:$PODMAN_EXPORTER_PORT/metrics"
+        curl "http://$host_ip:$PODMAN_EXPORTER_PORT/metrics"
     else
         die $LINENO "Couldn't get data from podman_exporter"
     fi

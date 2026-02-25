@@ -1,0 +1,27 @@
+# lib/common
+# Common functions for devstack-plugin-prometheus
+
+# Save trace setting
+_XTRACE_COMMON=$(set +o | grep xtrace)
+set +o xtrace
+
+# get_host_ip_for_url
+# Returns the appropriate host IP for use in URLs.
+# For IPv6, ensures the IP is wrapped in brackets as required for URLs.
+# For IPv4, returns the IP as-is.
+function get_host_ip_for_url {
+    local host_ip
+    if [[ "$SERVICE_IP_VERSION" == 6 ]]; then
+        host_ip=$HOST_IPV6
+        # Add brackets if not already present (required for IPv6 URLs)
+        if [[ "$host_ip" != \[* ]]; then
+            host_ip="[$host_ip]"
+        fi
+    else
+        host_ip=$HOST_IP
+    fi
+    echo "$host_ip"
+}
+
+# Restore xtrace
+$_XTRACE_COMMON

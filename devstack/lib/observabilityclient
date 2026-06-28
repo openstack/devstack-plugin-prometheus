@@ -1,3 +1,5 @@
+#!/bin/bash
+#
 # lib/observabilityclient
 # Functions to control the installation of observabilityclient
 

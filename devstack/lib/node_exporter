@@ -1,3 +1,5 @@
+#!/bin/bash
+#
 # lib/node_exporter
 # Functions to control the installation and configuration of node_exporter
 
@@ -45,8 +47,7 @@ function init_node_exporter {
     node_exporter_cmd+=" --no-collector.pressure --no-collector.rapl"
     if [[ $NODE_EXPORTER_COLLECTOR_EXCLUDE != "" ]]; then
         collector_list=$(echo $NODE_EXPORTER_COLLECTOR_EXCLUDE | tr "," "\n")
-        for COLLECTOR in ${collector_list[@]}
-        do
+        for COLLECTOR in ${collector_list[@]} ; do
             node_exporter_cmd+=" --no-collector.${COLLECTOR}"
         done
     fi

@@ -1,3 +1,5 @@
+#!/bin/bash
+#
 # lib/prometheus
 # Functions to control the installation and configuration of prometheus
 
@@ -77,11 +79,10 @@ function generate_custom_prometheus_config {
     if [[ ${PROMETHEUS_CUSTOM_SCRAPE_TARGETS} != "" ]]; then
         echo "  - job_name: 'custom'" >> ${RESULT_CONFIG_FILE}
         echo "    static_configs:" >> ${RESULT_CONFIG_FILE}
-            TARGETS=$(echo ${PROMETHEUS_CUSTOM_SCRAPE_TARGETS} | tr "," "\n")
-            for TARGET in ${TARGETS[@]}
-            do
+        TARGETS=$(echo ${PROMETHEUS_CUSTOM_SCRAPE_TARGETS} | tr "," "\n")
+        for TARGET in ${TARGETS[@]} ; do
             echo "      - targets: [$TARGET]" >> $RESULT_CONFIG_FILE
-            done
+        done
     fi
 
     # Copy custom generated

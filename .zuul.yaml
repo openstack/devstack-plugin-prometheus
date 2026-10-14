@@ -3,12 +3,15 @@
       jobs:
         - openstack-tox-linters
         - watcher-tempest-prometheus
+        - telemetry-dsvm-integration-aetos
         - devstack-prometheus
         - devstack-prometheus-custom-target
         - devstack-prometheus-openstack-exporter
     gate:
       jobs:
         - openstack-tox-linters
+        - watcher-tempest-prometheus
+        - telemetry-dsvm-integration-aetos
         - devstack-prometheus
         - devstack-prometheus-openstack-exporter
 
